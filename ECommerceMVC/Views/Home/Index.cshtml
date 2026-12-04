@@ -1,0 +1,66 @@
+@model IEnumerable<ECommerceMVC.Models.Product>
+@{
+    ViewBag.Title = "Shop";
+}
+
+<div class="hero-banner">
+    <h1>Welcome to ShopSphere</h1>
+    <p>Quality products, great prices, delivered fast.</p>
+</div>
+
+<div class="row shop-toolbar">
+    <div class="col-md-4">
+        @using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "form-inline search-form" }))
+        {
+            <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" class="form-control" placeholder="Search products..." />
+            <button type="submit" class="btn btn-default"><i class="glyphicon glyphicon-search"></i></button>
+        }
+    </div>
+    <div class="col-md-8 text-right category-pills">
+        <a href="@Url.Action("Index", "Home")" class="btn btn-sm @(ViewBag.SelectedCategoryId == null ? "btn-primary" : "btn-default")">All</a>
+        @foreach (var cat in (IEnumerable<ECommerceMVC.Models.Category>)ViewBag.Categories)
+        {
+            <a href="@Url.Action("Index", "Home", new { categoryId = cat.CategoryId })"
+               class="btn btn-sm @(ViewBag.SelectedCategoryId != null && (int)ViewBag.SelectedCategoryId == cat.CategoryId ? "btn-primary" : "btn-default")">
+                @cat.Name
+            </a>
+        }
+    </div>
+</div>
+
+<div class="row product-grid">
+    @if (!Model.Any())
+    {
+        <div class="col-md-12">
+            <p class="text-muted">No products found.</p>
+        </div>
+    }
+    @foreach (var product in Model)
+    {
+        <div class="col-sm-6 col-md-4 col-lg-3 product-col">
+            <div class="card product-card">
+                <div class="product-thumb">
+                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "https://via.placeholder.com/300x220?text=" + Uri.EscapeDataString(product.Name) : product.ImageUrl)" alt="@product.Name" />
+                </div>
+                <div class="card-body">
+                    <span class="badge badge-category">@product.Category.Name</span>
+                    <h5 class="product-title">@product.Name</h5>
+                    <p class="product-price">@product.Price.ToString("C")</p>
+                    <p class="product-stock @(product.Stock == 0 ? "out-of-stock" : "")">
+                        @(product.Stock > 0 ? product.Stock + " in stock" : "Out of stock")
+                    </p>
+                    <div class="card-actions">
+                        @using (Html.BeginForm("Add", "Cart", FormMethod.Post, new { @class = "add-to-cart-form" }))
+                        {
+                            @Html.Hidden("id", product.ProductId)
+                            <button type="submit" class="btn btn-primary btn-sm" @(product.Stock == 0 ? "disabled" : "")>
+                                <i class="glyphicon glyphicon-shopping-cart"></i> Add to Cart
+                            </button>
+                        }
+                        @Html.ActionLink("Details", "Details", "Products", new { id = product.ProductId }, new { @class = "btn btn-link btn-sm" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

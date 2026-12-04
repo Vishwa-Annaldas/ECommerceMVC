@@ -1,0 +1,303 @@
+@import "variables";
+@import "mixins";
+
+// ==========================================================================
+// Base
+// ==========================================================================
+body {
+    font-family: $font-body;
+    background-color: $color-cream;
+    color: $color-ink;
+    padding-top: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: $font-heading;
+    font-weight: 600;
+    color: $color-ink;
+}
+
+a {
+    color: $color-ink;
+    &:hover {
+        color: $color-amber-dark;
+        text-decoration: none;
+    }
+}
+
+.main-container {
+    padding-top: $space-lg;
+    padding-bottom: $space-xl;
+    min-height: 70vh;
+}
+
+// ==========================================================================
+// Navbar
+// ==========================================================================
+.shop-navbar {
+    background-color: $color-ink;
+    border: none;
+    padding: $space-sm 0;
+    margin-bottom: 0;
+
+    .navbar-brand {
+        font-family: $font-heading;
+        font-weight: 700;
+        font-size: 22px;
+        color: $color-white !important;
+        letter-spacing: 0.02em;
+    }
+
+    .nav > li > a {
+        color: rgba(255, 255, 255, 0.85) !important;
+        font-weight: 500;
+        padding: 12px 14px;
+
+        &:hover {
+            color: $color-amber !important;
+            background-color: transparent;
+        }
+    }
+
+    .cart-link {
+        color: $color-amber !important;
+        font-weight: 600;
+    }
+}
+
+// ==========================================================================
+// Hero
+// ==========================================================================
+.hero-banner {
+    background: linear-gradient(120deg, $color-ink 0%, $color-ink-light 100%);
+    color: $color-white;
+    padding: $space-xl $space-lg;
+    border-radius: $radius-md;
+    margin-bottom: $space-lg;
+
+    h1 {
+        color: $color-white;
+        margin-top: 0;
+        font-size: 32px;
+    }
+
+    p {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 0;
+    }
+}
+
+// ==========================================================================
+// Toolbar / filters
+// ==========================================================================
+.shop-toolbar {
+    margin-bottom: $space-lg;
+    align-items: center;
+
+    .search-form input {
+        display: inline-block;
+        width: 70%;
+    }
+}
+
+.category-pills a {
+    margin-left: $space-xs;
+}
+
+.filter-row {
+    margin-bottom: $space-md;
+}
+
+.page-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-lg;
+}
+
+// ==========================================================================
+// Product grid / cards
+// ==========================================================================
+.product-col {
+    margin-bottom: $space-lg;
+}
+
+.product-card {
+    @include card-surface;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        border-color: $color-amber;
+    }
+
+    .product-thumb {
+        background: $color-cream;
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .card-body {
+        padding: $space-md;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .badge-category {
+        align-self: flex-start;
+        background-color: $color-ink;
+        color: $color-white;
+        font-weight: 500;
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: $radius-sm;
+        margin-bottom: $space-sm;
+    }
+
+    .product-title {
+        margin: 0 0 $space-xs 0;
+        font-size: 16px;
+    }
+
+    .product-price {
+        color: $color-amber-dark;
+        font-weight: 700;
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .product-stock {
+        color: $color-success;
+        font-size: 12px;
+        margin: 2px 0 $space-sm 0;
+
+        &.out-of-stock {
+            color: $color-danger;
+        }
+    }
+
+    .card-actions {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+// ==========================================================================
+// Admin tables
+// ==========================================================================
+.admin-table {
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    overflow: hidden;
+
+    thead {
+        background-color: $color-ink;
+
+        th {
+            color: $color-white;
+            border-bottom: none;
+            font-weight: 500;
+        }
+    }
+}
+
+.thumb-sm {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+}
+
+.detail-img {
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+}
+
+// ==========================================================================
+// Forms
+// ==========================================================================
+.form-panel {
+    @include card-surface;
+    padding: $space-lg;
+    max-width: 640px;
+}
+
+// ==========================================================================
+// Buttons - restyle Bootstrap defaults to match tokens
+// ==========================================================================
+.btn-primary {
+    background-color: $color-ink;
+    border-color: $color-ink;
+
+    &:hover, &:focus {
+        background-color: $color-ink-light;
+        border-color: $color-ink-light;
+    }
+}
+
+.btn-success {
+    background-color: $color-amber;
+    border-color: $color-amber;
+    color: $color-ink;
+    font-weight: 600;
+
+    &:hover, &:focus {
+        background-color: $color-amber-dark;
+        border-color: $color-amber-dark;
+        color: $color-ink;
+    }
+}
+
+// ==========================================================================
+// Cart
+// ==========================================================================
+.cart-table {
+    background: $color-white;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+
+    .cart-product-cell {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+    }
+
+    .qty-input {
+        width: 70px;
+        display: inline-block;
+        margin-right: $space-xs;
+    }
+}
+
+.cart-actions {
+    margin-top: $space-md;
+    display: flex;
+    gap: $space-sm;
+}
+
+// ==========================================================================
+// Footer
+// ==========================================================================
+.shop-footer {
+    background-color: $color-ink;
+    color: rgba(255, 255, 255, 0.7);
+    padding: $space-md 0;
+    text-align: center;
+    font-size: 13px;
+}

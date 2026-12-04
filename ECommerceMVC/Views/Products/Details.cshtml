@@ -1,0 +1,36 @@
+@model ECommerceMVC.Models.Product
+@{
+    ViewBag.Title = "Product Details";
+}
+
+<h2>Product Details</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "https://via.placeholder.com/300" : Model.ImageUrl)" class="img-responsive detail-img" alt="@Model.Name" />
+    </div>
+    <div class="col-md-8">
+        <dl class="dl-horizontal">
+            <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+            <dd>@Html.DisplayFor(model => model.Name)</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Description)</dt>
+            <dd>@Html.DisplayFor(model => model.Description)</dd>
+
+            <dt>Category</dt>
+            <dd>@Model.Category.Name</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Price)</dt>
+            <dd>@Model.Price.ToString("C")</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.Stock)</dt>
+            <dd>@Model.Stock</dd>
+
+            <dt>@Html.DisplayNameFor(model => model.CreatedDate)</dt>
+            <dd>@Html.DisplayFor(model => model.CreatedDate)</dd>
+        </dl>
+
+        @Html.ActionLink("Edit", "Edit", new { id = Model.ProductId }, new { @class = "btn btn-primary" })
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
+    </div>
+</div>

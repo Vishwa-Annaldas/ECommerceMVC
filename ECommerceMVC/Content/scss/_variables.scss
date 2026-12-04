@@ -1,0 +1,32 @@
+// ==========================================================================
+// Design tokens - ShopSphere
+// ==========================================================================
+
+// Colors
+$color-ink:        #14213D; // deep navy - headers, primary text
+$color-ink-light:  #263759;
+$color-amber:      #FCA311; // accent - CTAs, prices, highlights
+$color-amber-dark: #D98A0A;
+$color-cream:      #F7F6F2; // page background
+$color-white:      #FFFFFF;
+$color-border:     #E2E1DC;
+$color-muted:      #6B7280;
+$color-success:    #2E7D5B;
+$color-danger:     #C1442D;
+$color-info:       #2B6CB0;
+
+// Typography
+$font-heading: 'Poppins', 'Segoe UI', Arial, sans-serif;
+$font-body:    'Inter', 'Segoe UI', Arial, sans-serif;
+
+// Layout
+$radius-sm: 4px;
+$radius-md: 8px;
+$container-max: 1200px;
+
+// Spacing scale
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 40px;
